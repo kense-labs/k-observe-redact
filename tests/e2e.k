@@ -10,5 +10,7 @@ fn main() {
     assert(observe_redact::mask_fields("{\"token\":1,\"to\\u006ben\":2}", policy, 4096, out, count) == 1 && count == 3 && out[..] == old[..]);
     assert(observe_redact::mask_fields(record, policy, out.len, out, count) == 3 && out[..] == old[..]);
     var copy = str(""); assert(observe_redact::mask_fields(old, policy, 4096, copy, count) == 0 && copy[..] == old[..]);
+    var u_out = str(""); var u_cnt = 0;
+    assert(observe_redact::mask_fields("{\"note\":\"café中😀\",\"token\":\"sec\"}", policy, 4096, u_out, u_cnt) == 0 && u_cnt == 1);
     print("E2E OK");
 }
