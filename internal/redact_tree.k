@@ -30,7 +30,7 @@ fn find(nodes: const Node[:], keys: const u8[:], parent: i64, stop: i64, name: c
 fn index_key(keys: u8[>..]&, index: i64) { format(keys, index); }
 recursive fn parse_one(s: const u8[:], p: i64&, budget: i64, parent: i64, key: i64, nodes: Node[>..]&, keys: u8[>..]&, path: u8[>..]&) -> i64 {
     p = json::skip_space(s, p); if p >= s.len { return 1; }
-    if nodes.len>=2048{return 2;}let c = s[p]; let id = nodes.len; nodes.push(Node { start: p, key: key, end_key: keys.len, parent: parent, kind: c, .. });
+    if nodes.len >= 2048 { return 2; } let c = s[p]; let id = nodes.len; nodes.push(Node { start: p, key: key, end_key: keys.len, parent: parent, kind: c, .. });
     if c == 123 || c == 91 {
         if budget == 0 { return 2; } let close = if c == 123 { 125 } else { 93 };
         p = json::skip_space(s, p + 1); var count = 0;
